@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — turn-based grid battle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23e8b64c%27/%3E%3Cpath d=%27M16 6 L26 16 L16 26 L6 16 Z%27 fill=%27%23141a24%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">◆</div>
+      <div>
+        <h1>EMBERFALL TACTICS</h1>
+        <p>Rout the Ashen Company on the Ember Ford</p>
+      </div>
+    </div>
+    <div id="phase-banner">
+      <span id="turn-label">TURN 1</span>
+      <strong id="phase-label">PLAYER PHASE</strong>
+      <span id="objective-label">Defeat all 6 foes</span>
+    </div>
+    <div id="turn-order-wrap">
+      <span class="mini-label">TURN ORDER</span>
+      <div id="turn-order" aria-label="Turn order"></div>
+    </div>
+    <button id="sound-btn" class="ghost-btn" type="button" title="Toggle sound (M)">♪ Sound</button>
+  </header>
+
+  <section id="layout">
+    <div id="board-wrap">
+      <canvas id="board" width="880" height="640" aria-label="Tactics battlefield grid"></canvas>
+      <div id="board-legend">
+        <span><i class="sw move"></i>Move</span>
+        <span><i class="sw attack"></i>Attack range</span>
+        <span><i class="sw heal"></i>Heal range</span>
+        <span>🌲 Forest +20% evade</span>
+        <span>▲ Hill +1 ATK</span>
+        <span>≈ Ford blocks movement</span>
+        <span>♜ Fort heals 4 / turn</span>
+      </div>
+      <div id="end-overlay" hidden>
+        <div class="end-card">
+          <p id="end-kicker">BATTLE OVER</p>
+          <h2 id="end-title">VICTORY</h2>
+          <p id="end-text"></p>
+          <div id="end-stars" aria-label="Battle rating"></div>
+          <button id="again-btn" type="button">↻ Play again (R)</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="panel">
+      <section id="unit-card" class="card">
+        <div id="unit-head">
+          <canvas id="portrait" width="92" height="92" aria-hidden="true"></canvas>
+          <div>
+            <p id="unit-side" class="mini-label">YOUR UNIT</p>
+            <h2 id="unit-name">—</h2>
+            <p id="unit-class">Select a unit</p>
+          </div>
+          <div id="unit-hp-badge"><strong id="unit-hp">–</strong><span>HP</span></div>
+        </div>
+        <div class="hp-track"><div id="unit-hp-bar"></div></div>
+        <dl id="unit-stats">
+          <div><dt>ATK</dt><dd id="stat-atk">–</dd></div>
+          <div><dt>DEF</dt><dd id="stat-def">–</dd></div>
+          <div><dt>MOVE</dt><dd id="stat-mov">–</dd></div>
+          <div><dt>RANGE</dt><dd id="stat-rng">–</dd></div>
+          <div><dt>CRIT</dt><dd id="stat-crit">–</dd></div>
+        </dl>
+        <p id="unit-terrain">Terrain: —</p>
+        <div id="ability-row"></div>
+        <div id="action-row">
+          <button id="wait-btn" type="button">Wait</button>
+          <button id="undo-btn" type="button">Undo move</button>
+        </div>
+      </section>
+
+      <section id="forecast-card" class="card">
+        <p class="mini-label">⚔ COMBAT FORECAST</p>
+        <div id="forecast-body">Hover or tap a foe in red range to preview damage, hit chance and the counterattack.</div>
+      </section>
+
+      <section id="log-card" class="card">
+        <p class="mini-label">BATTLE LOG</p>
+        <ol id="battle-log"></ol>
+      </section>
+
+      <button id="end-turn-btn" type="button">END TURN <span>E</span></button>
+      <p id="controls-line">Mouse select · Arrows/WASD cursor · Enter confirm · Tab next unit · Esc cancel</p>
+    </aside>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
