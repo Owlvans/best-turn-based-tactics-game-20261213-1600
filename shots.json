@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?shot=cover&seed=1" },
+  { "name": "2-enemy-phase.jpg", "query": "?shot=enemy&seed=1" },
+  { "name": "3-ember-nova.jpg", "query": "?shot=ability&seed=1" },
+  { "name": "4-victory.jpg", "query": "?shot=victory&seed=1" }
+]
